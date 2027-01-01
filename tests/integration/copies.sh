@@ -152,7 +152,7 @@ stamp "$WORK/name.json" "$WORK/$PRECOMPOSED.png" > /dev/null
 test -f "$WORK/${PRECOMPOSED}_stamped.png" ||
     fail "the copy of a precomposed name was not written under that name"
 # shellcheck disable=SC2010 # the listing's own bytes are what is under test
-ls "$WORK" | grep -q "$(printf 'ri\xcc\x84ga')_stamped" &&
+ls "$WORK" | grep "$(printf 'ri\xcc\x84ga')_stamped" > /dev/null &&
     fail "the copy's name was decomposed"
 
 node "$ROOT/tests/integration/name-bytes.cjs" "$SCRIPT" "$WORK/name.json" "$WORK/$PRECOMPOSED.png" "$WORK/names"
